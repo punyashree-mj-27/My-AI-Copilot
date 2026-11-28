@@ -1,0 +1,19 @@
+# One-click deploy on Render: New > Blueprint > select this repo.
+# You will be asked for GROQ_API_KEY and DATABASE_URL (both kept secret by Render).
+services:
+  - type: web
+    name: my-ai-copilot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.7"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: GROQ_MODEL
+        value: llama-3.3-70b-versatile
